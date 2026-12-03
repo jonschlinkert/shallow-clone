@@ -78,5 +78,21 @@ describe('clone()', () => {
       assert.notEqual(cloned, val);
       assert.equal(cloned.prop, val.prop);
     });
+
+    it('should return primitive symbols unchanged', () => {
+      const original = Symbol('id');
+      const result = clone(original);
+      assert.equal(typeof result, 'symbol');
+      assert.equal(result, original);
+    });
+
+    it('should re-wrap boxed Symbol objects', () => {
+      const original = Symbol('id');
+      const boxed = Object(original);
+      const result = clone(boxed);
+      assert.equal(typeof result, 'object');
+      assert.notEqual(result, boxed);
+      assert.equal(result.valueOf(), original);
+    });
   });
 });
