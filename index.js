@@ -73,6 +73,11 @@ function cloneBuffer(val) {
 }
 
 function cloneSymbol(val) {
+  // Primitive symbols are returned unchanged, like other primitives.
+  // Only boxed Symbol objects are re-wrapped.
+  if (typeof val === 'symbol') {
+    return val;
+  }
   return valueOf ? Object(valueOf.call(val)) : {};
 }
 
